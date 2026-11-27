@@ -273,7 +273,7 @@ export function deflateOptimal(data) {
     return ((b << 16) | a) >>> 0;
   })();
   const out = new Uint8Array(2 + best.length + 4);
-  out[0] = 0x78; out[1] = 0x02;
+  out[0] = 0x78; out[1] = 0x5e;
   out.set(best, 2);
   new DataView(out.buffer).setUint32(2 + best.length, adler);
   return out;
